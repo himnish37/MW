@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Endless Roads</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="canvas-container"></div>
+
+  <!-- Top-Left Brand & Trip HUD -->
+  <div class="hud-top-left">
+    <div class="brand-badge">
+      <span class="brand-dot"></span>
+      <span class="brand-title">ENDLESS ROADS</span>
+    </div>
+    <div class="trip-info">
+      <span id="distance-display">0.0 km</span>
+      <span class="divider">•</span>
+      <span id="cam-mode-label">Chase Cam</span>
+    </div>
+  </div>
+
+  <!-- Top-Right Quick Controls -->
+  <div class="hud-top-right">
+    <button id="btn-camera" class="icon-btn" title="Switch Camera (C)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+        <circle cx="12" cy="13" r="4"/>
+      </svg>
+    </button>
+    <button id="btn-reset" class="icon-btn" title="Reset to Road (R)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+        <path d="M3 3v5h5"/>
+      </svg>
+    </button>
+    <button id="btn-mute" class="icon-btn" title="Mute / Unmute Audio">
+      <svg id="icon-vol-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+      </svg>
+      <svg id="icon-vol-off" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+        <line x1="23" y1="9" x2="17" y2="15"/>
+        <line x1="17" y1="9" x2="23" y2="15"/>
+      </svg>
+    </button>
+    <button id="btn-settings" class="icon-btn" title="Settings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="3"/>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Bottom-Left Subtle Controls Hint -->
+  <div class="hud-bottom-left" id="controls-hint">
+    <span><kbd>WASD</kbd> / <kbd>Arrows</kbd> Drive</span>
+    <span><kbd>Space</kbd> Handbrake</span>
+    <span><kbd>C</kbd> Camera</span>
+    <span><kbd>R</kbd> Reset</span>
+  </div>
+
+  <!-- Bottom-Right Speedometer & Tachometer -->
+  <div class="hud-speedo">
+    <svg class="speedo-svg" viewBox="0 0 200 200">
+      <!-- Background tracks (240 deg arc) -->
+      <circle class="arc-bg" cx="100" cy="100" r="82" stroke-dasharray="343.5 515.2" transform="rotate(150 100 100)" />
+      <circle class="arc-rpm-bg" cx="100" cy="100" r="68" stroke-dasharray="284.8 427.3" transform="rotate(150 100 100)" />
+      <!-- Active fills -->
+      <circle id="speed-arc" class="arc-speed" cx="100" cy="100" r="82" stroke-dasharray="0 515.2" transform="rotate(150 100 100)" />
+      <circle id="rpm-arc" class="arc-rpm" cx="100" cy="100" r="68" stroke-dasharray="0 427.3" transform="rotate(150 100 100)" />
+    </svg>
+    <div class="speedo-center">
+      <div id="speed-value" class="speed-num">0</div>
+      <div class="speed-unit">KM/H</div>
+      <div class="gear-pill">
+        <span class="gear-label">GEAR</span>
+        <span id="gear-value" class="gear-num">N</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settings-overlay" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>Endless Roads — Settings</h2>
+        <button id="btn-close-settings" class="close-btn">&times;</button>
+      </div>
+
+      <div class="modal-tabs">
+        <button class="tab-btn active" data-tab="graphics">Graphics</button>
+        <button class="tab-btn" data-tab="controls">Controls</button>
+        <button class="tab-btn" data-tab="audio">Audio</button>
+      </div>
+
+      <!-- Graphics Tab -->
+      <div id="tab-graphics" class="tab-panel active">
+        <div class="setting-row">
+          <label for="opt-preset">Quality Preset</label>
+          <select id="opt-preset">
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high" selected>High</option>
+          </select>
+        </div>
+
+        <div class="setting-row">
+          <label for="opt-time">Time of Day</label>
+          <select id="opt-time">
+            <option value="day" selected>Daylight</option>
+            <option value="sunset">Golden Sunset</option>
+            <option value="night">Night (Headlights)</option>
+          </select>
+        </div>
+
+        <div class="setting-row">
+          <label for="opt-shadows">Dynamic Shadows</label>
+          <input type="checkbox" id="opt-shadows" checked />
+        </div>
+
+        <div class="setting-row">
+          <label for="opt-res">Render Scale <span id="val-res">1.0x</span></label>
+          <input type="range" id="opt-res" min="0.5" max="1.5" step="0.1" value="1.0" />
+        </div>
+
+        <div class="setting-row">
+          <label for="opt-draw">Draw Distance <span id="val-draw">600m</span></label>
+          <input type="range" id="opt-draw" min="300" max="900" step="50" value="600" />
+        </div>
+
+        <div class="setting-row">
+          <label for="opt-scenery">Scenery Density <span id="val-scenery">100%</span></label>
+          <input type="range" id="opt-scenery" min="25" max="150" step="25" value="100" />
+        </div>
+      </div>
+
+      <!-- Controls Tab -->
+      <div id="tab-controls" class="tab-panel">
+        <p class="tab-note">Click any key button and press a new key to rebind. Both Primary and Secondary keys work simultaneously.</p>
+        <div id="keybind-list" class="keybind-list"></div>
+        <div class="modal-footer-actions">
+          <button id="btn-reset-keys" class="secondary-btn">Reset Default Keys</button>
+        </div>
+      </div>
+
+      <!-- Audio Tab -->
+      <div id="tab-audio" class="tab-panel">
+        <div class="setting-row">
+          <label for="opt-mute">Mute All Audio</label>
+          <input type="checkbox" id="opt-mute" />
+        </div>
+        <div class="setting-row">
+          <label for="opt-engine-vol">Engine Volume <span id="val-engine-vol">70%</span></label>
+          <input type="range" id="opt-engine-vol" min="0" max="100" step="5" value="70" />
+        </div>
+        <div class="setting-row">
+          <label for="opt-ambient-vol">Wind & Road Volume <span id="val-ambient-vol">60%</span></label>
+          <input type="range" id="opt-ambient-vol" min="0" max="100" step="5" value="60" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Three.js r128 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
