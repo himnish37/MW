@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="neon">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SUDOKU</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <h1>SUDOKU</h1>
+        <span id="mode-badge" class="badge">9×9</span>
+      </div>
+      <div class="icon-group">
+        <button id="theme-btn" class="icon-btn" title="Switch Theme" aria-label="Switch Theme">🎨</button>
+        <button id="sound-btn" class="icon-btn" title="Toggle Sound" aria-label="Toggle Sound">🔊</button>
+        <button id="stats-btn" class="icon-btn" title="Statistics" aria-label="Statistics">📊</button>
+      </div>
+    </header>
+
+    <section class="controls-bar">
+      <div class="segmented" id="mode-select">
+        <button data-mode="classic" class="active">Classic 9×9</button>
+        <button data-mode="mini">Mini 6×6 (2×3)</button>
+      </div>
+      <div class="select-row">
+        <select id="difficulty" aria-label="Difficulty">
+          <option value="easy">Easy</option>
+          <option value="medium" selected>Medium</option>
+          <option value="hard">Hard</option>
+          <option value="expert">Expert</option>
+        </select>
+        <button id="new-game-btn" class="primary-btn">New Game</button>
+      </div>
+    </section>
+
+    <section class="hud">
+      <div class="hud-item"><span>Time</span><strong id="timer">00:00</strong></div>
+      <div class="hud-item"><span>Mistakes</span><strong id="mistakes">0</strong></div>
+      <div class="hud-item"><span>Progress</span><strong id="progress">0%</strong></div>
+      <button id="pause-btn" class="pill-btn" title="Pause (P)">⏸ Pause</button>
+    </section>
+
+    <section class="board-wrap">
+      <div id="board" class="board" role="grid" aria-label="Sudoku Board"></div>
+      <div id="pause-overlay" class="overlay hidden">
+        <h2>Paused</h2>
+        <button id="resume-btn" class="primary-btn">Resume</button>
+      </div>
+    </section>
+
+    <section class="actions">
+      <button id="undo-btn" class="action-btn" title="Undo (Ctrl+Z)">↩ Undo</button>
+      <button id="erase-btn" class="action-btn" title="Erase (Backspace)">⌫ Erase</button>
+      <button id="hint-btn" class="action-btn" title="Hint (H)">💡 Hint</button>
+    </section>
+
+    <section id="numpad" class="numpad" aria-label="Number Pad"></section>
+  </main>
+
+  <div id="win-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h2>Puzzle Solved!</h2>
+      <p id="win-summary"></p>
+      <div class="modal-actions">
+        <button id="play-again-btn" class="primary-btn">Play Again</button>
+        <button class="pill-btn close-modal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="stats-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h2>Statistics</h2>
+      <div class="stats-grid">
+        <div><span>Played</span><strong id="st-played">0</strong></div>
+        <div><span>Wins</span><strong id="st-wins">0</strong></div>
+        <div><span>Streak</span><strong id="st-streak">0</strong></div>
+        <div><span>Best 9×9</span><strong id="st-best-classic">--:--</strong></div>
+        <div><span>Best 6×6</span><strong id="st-best-mini">--:--</strong></div>
+      </div>
+      <div class="modal-actions">
+        <button id="reset-stats-btn" class="pill-btn">Reset Stats</button>
+        <button class="primary-btn close-modal">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
