@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tabletop Dice Roller</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-container">
+    <header class="header">
+      <h1>🎲 Tabletop Dice Roller</h1>
+      <button id="soundToggle" class="icon-btn" title="Toggle Sound">🔊 Sound: On</button>
+    </header>
+
+    <section class="controls-panel">
+      <!-- Mode Toggle -->
+      <div class="control-group">
+        <label>Dice Mode</label>
+        <div class="segmented-control" id="modeControl">
+          <button class="seg-btn active" data-mode="normal">Normal (1–6)</button>
+          <button class="seg-btn" data-mode="custom">Custom Options</button>
+        </div>
+      </div>
+
+      <!-- Dice Count Selector -->
+      <div class="control-group">
+        <label>Number of Dice</label>
+        <div class="segmented-control" id="countControl">
+          <button class="seg-btn active" data-count="1">1</button>
+          <button class="seg-btn" data-count="2">2</button>
+          <button class="seg-btn" data-count="3">3</button>
+          <button class="seg-btn" data-count="4">4</button>
+          <button class="seg-btn" data-count="5">5</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Custom Options Panel -->
+    <section class="custom-panel hidden" id="customPanel">
+      <div class="custom-header">
+        <label for="customInput">Custom Faces (one per line or comma-separated)</label>
+        <div class="presets">
+          <button class="preset-btn" data-preset="yesno">Yes / No</button>
+          <button class="preset-btn" data-preset="food">Food</button>
+          <button class="preset-btn" data-preset="actions">Actions</button>
+          <button class="preset-btn" data-preset="colors">Colors</button>
+        </div>
+      </div>
+      <textarea id="customInput" rows="3" placeholder="e.g. Pizza, Tacos, Sushi, Burger, Pasta">🍕 Pizza
+🌮 Tacos
+🍣 Sushi
+🍔 Burger
+🍝 Pasta
+🥗 Salad</textarea>
+      <p class="hint" id="customHint">6 options loaded</p>
+    </section>
+
+    <!-- Dice Tray -->
+    <main class="dice-tray" id="diceTray" title="Click tray or press Space to roll">
+      <div class="dice-stage" id="diceStage"></div>
+      <div class="result-banner" id="resultBanner">Press Roll or Spacebar</div>
+    </main>
+
+    <!-- Roll Action -->
+    <div class="action-bar">
+      <button id="rollBtn" class="roll-btn">Roll Dice</button>
+    </div>
+
+    <!-- History Log -->
+    <section class="history-panel">
+      <div class="history-header">
+        <h2>Roll History</h2>
+        <button id="clearHistoryBtn" class="text-btn">Clear</button>
+      </div>
+      <ul class="history-list" id="historyList">
+        <li class="empty-history">No rolls yet. Give it a spin!</li>
+      </ul>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
